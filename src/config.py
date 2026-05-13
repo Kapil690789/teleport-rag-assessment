@@ -41,14 +41,14 @@ class Settings:
 
         return cls(
             gemini_api_key=api_key if api_key and "YOUR_API_KEY" not in api_key else None,
-            generative_model=os.getenv("GEMINI_GENERATIVE_MODEL", "gemini-2.0-flash"),
-            embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "text-embedding-004"),
+            generative_model=os.getenv("GEMINI_GENERATIVE_MODEL", "gemini-2.5-flash"),
+            embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-2"),
             mongodb_uri=mongodb_uri,
             mongodb_db=os.getenv("MONGODB_DB", "teleport_rag"),
             mongodb_collection=os.getenv("MONGODB_COLLECTION", "documents"),
             atlas_vector_index=os.getenv("ATLAS_VECTOR_INDEX", "vector_index"),
             top_k=int(os.getenv("TOP_K", "3")),
-            embedding_dim=int(os.getenv("EMBEDDING_DIM", "768")),
+            embedding_dim=int(os.getenv("EMBEDDING_DIM", "3072")),
             use_mock=use_mock,
         )
 
